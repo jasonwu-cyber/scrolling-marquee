@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動式活動網頁</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 左上角活動標題 -->
+    <header class="top-header">
+        <div class="title-container">
+            <h1 id="activity-title" class="gradient-text">歡迎參加本次活動</h1>
+            <input type="text" id="title-input" placeholder="自訂左上角活動標題..." />
+        </div>
+        
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <!-- 主題切換 -->
+            <select id="theme-select" style="padding: 8px 12px; border-radius: 6px; font-weight: bold;">
+                <option value="system">💻 系統預設</option>
+                <option value="light">☀️ 亮色模式</option>
+                <option value="dark">🌙 暗色模式</option>
+            </select>
+            
+            <!-- 主持人資訊 -->
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://youtube.com" target="_blank" class="social-btn yt"><i class="fab fa-youtube"></i></a>
+                <a href="https://instagram.com" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 跑馬燈 -->
+    <div class="marquee-container" id="marquee-container">
+        <div class="marquee-content" id="marquee-text">這是一段跑馬燈文字 🚀</div>
+    </div>
+    
+    <!-- 跑馬燈設定 -->
+    <section class="control-panel collapsible">
+        <h2><i class="fas fa-cog"></i> 跑馬燈設定</h2>
+        <div class="controls grid-layout">
+            <div class="input-group full-width">
+                <label>跑馬燈內容 (支援 Emoji):</label>
+                <input type="text" id="mq-text-input" placeholder="輸入文字或Emoji...">
+            </div>
+            <div class="input-group">
+                <label>字體顏色:</label>
+                <input type="color" id="mq-color-input" value="#ffffff">
+            </div>
+            <div class="input-group">
+                <label>背景顏色:</label>
+                <input type="color" id="mq-bg-input" value="#ff5722">
+            </div>
+            <div class="input-group">
+                <label>速度 (秒數越小越快):</label>
+                <input type="number" id="mq-speed-input" value="10" min="1" max="60">
+            </div>
+            <button id="mq-update-btn" class="primary-btn">更新跑馬燈</button>
+        </div>
+    </section>
+
+    <div class="main-content">
+        <!-- 倒數計時器 -->
+        <section class="card timer-section">
+            <h2><i class="fas fa-stopwatch"></i> 倒數計時器</h2>
+            <div class="timer-display" id="timer-display">00:00</div>
+            <div class="controls">
+                <input type="number" id="timer-min" placeholder="分" min="0" value="5">
+                <span>分</span>
+                <input type="number" id="timer-sec" placeholder="秒" min="0" max="59" value="0">
+                <span>秒</span>
+            </div>
+            <div class="btn-group">
+                <button id="timer-start" class="success-btn"><i class="fas fa-play"></i> 開始</button>
+                <button id="timer-stop" class="danger-btn"><i class="fas fa-pause"></i> 暫停</button>
+                <button id="timer-reset" class="secondary-btn"><i class="fas fa-undo"></i> 重置</button>
+            </div>
+        </section>
+
+        <!-- YouTube 影片 -->
+        <section class="card yt-section">
+            <h2><i class="fab fa-youtube"></i> YouTube 影片播放</h2>
+            <div class="input-group" style="flex-direction: row; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <label>YouTube 網址:</label>
+                    <input type="text" id="yt-url" placeholder="貼上 YouTube 網址" style="width: 100%;">
+                </div>
+                <button id="yt-load-btn" class="primary-btn">載入影片</button>
+            </div>
+            <div class="video-wrapper">
+                <!-- 預設顯示空白或預設影片 -->
+                <iframe id="yt-iframe" width="100%" height="315" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- 隨機抽號碼機 -->
+        <section class="card random-section">
+            <h2><i class="fas fa-random"></i> 隨機抽號碼機</h2>
+            <div class="controls grid-layout-small">
+                <div class="input-group">
+                    <label>起始值</label>
+                    <input type="number" id="rand-start" value="1">
+                </div>
+                <div class="input-group">
+                    <label>結束值</label>
+                    <input type="number" id="rand-end" value="50">
+                </div>
+                <div class="input-group">
+                    <label>排除號碼 (逗號分隔)</label>
+                    <input type="text" id="rand-exclude" placeholder="例如: 4,14">
+                </div>
+                <div class="input-group">
+                    <label>一次抽出數量</label>
+                    <input type="number" id="rand-count" value="1" min="1">
+                </div>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="rand-unique" checked>
+                <label for="rand-unique">避免重複抽取 (抽過的號碼不再抽)</label>
+            </div>
+            <button id="rand-btn" class="primary-btn full-width" style="margin-top: 10px;">開始抽號碼</button>
+            
+            <div class="result-display" id="rand-result">--</div>
+            
+            <button id="rand-clear-btn" class="secondary-btn full-width mt-2">清除抽獎紀錄</button>
+            <div class="history-display" id="rand-history">已抽出: 無</div>
+        </section>
+
+        <!-- 互動區 -->
+        <section class="card interaction-section">
+            <h2><i class="fas fa-hand-sparkles"></i> 互動打賞區</h2>
+            <p style="text-align: center; color: #94a3b8; font-size: 0.9rem;">點擊下方按鈕進行互動！若已設定 Firebase 將會即時同步所有人的點擊。</p>
+            <div class="interactive-buttons">
+                <div class="action-btn-wrapper">
+                    <button id="btn-like" class="action-btn like">❤️</button>
+                    <span id="count-like" class="count">0</span>
+                </div>
+                <div class="action-btn-wrapper">
+                    <button id="btn-star" class="action-btn star">⭐</button>
+                    <span id="count-star" class="count">0</span>
+                </div>
+                <div class="action-btn-wrapper">
+                    <button id="btn-rocket" class="action-btn rocket">🚀</button>
+                    <span id="count-rocket" class="count">0</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDKs (使用 Compat 版本以便在本地直接開啟) -->
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+    
+    <!-- 網頁邏輯 -->
+    <script src="script.js"></script>
+</body>
+</html>
